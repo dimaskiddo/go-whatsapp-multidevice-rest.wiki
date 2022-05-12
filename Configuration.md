@@ -17,25 +17,25 @@ combined it will be like this
 
 ```
 http://0.0.0.0:3000/api/v1/whatsapp
+# OR
+http://YOUR_SERVER_IP:3000/api/v1/whatsapp
+# OR
+http://127.0.0.1:3000/api/v1/whatsapp
 ```
 
-if it to long, use base like this
+If it to long, use base like this
 
 ```
 HTTP_BASE_URL=/wa
 ```
 
-```
-HTTP_BASE_URL=/wa
-```
-
-if you want to access API using Ajax Javascript, then you need to activate CORS, this can be accessed from many domain
+If you want to access API using Ajax Javascript, then you need to activate CORS, this can be accessed from many domain
 
 ```
 HTTP_CORS_ORIGIN=*
 ```
 
-access it from only your domain
+Access it from only your domain
 
 ```
 HTTP_CORS_ORIGIN=yourdomain.com
@@ -62,11 +62,11 @@ WHATSAPP_ONE_MESSAGE_FLIGHT=true
 WHATSAPP_MEDIA_IMAGE_CONVERT_WEBP=true
 ```
 
-this is the version of Web Whatsapp
+This is the version of Web Whatsapp
 
-you can find this at Settings -> help
+You can find this at Settings -> Help
 
-change it to latest when Go Rest API not working
+Change it to latest when Go Rest API not Working
 
 ```
 WHATSAPP_VERSION_MAJOR=2
