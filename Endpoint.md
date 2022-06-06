@@ -1,0 +1,96 @@
+# Info
+
+All End point started with your [http_base_url](https://github.com/dimaskiddo/go-whatsapp-multidevice-rest/wiki/Configuration#http_base_url)
+
+# /auth
+
+to create Basic Auth, use phone number with country code
+
+Indonesia is `+62`, phone number `0812345`, result is `62812345`
+
+combine with [AUTH_BASIC_PASSWORD](https://github.com/dimaskiddo/go-whatsapp-multidevice-rest/wiki/Configuration#authentication) will be `62812345:83e4060e-78e1-4fe5-9977-aeeccd46a2b8`
+
+encode it to base64 result: `NjI4MTIzNDU6ODNlNDA2MGUtNzhlMS00ZmU1LTk5NzctYWVlY2NkNDZhMmI4`
+
+<img width="454" alt="Screen Shot 2022-06-06 at 14 27 58" src="https://user-images.githubusercontent.com/811955/172115947-4145ab95-da13-4032-8562-efccde25508c.png">
+
+
+This is important as it will resume session after you restart services, based on that username, as is tied to phone number
+<img width="373" alt="Screen Shot 2022-06-06 at 12 31 04" src="https://user-images.githubusercontent.com/811955/172115901-2701f7b8-f0df-4eba-bdf5-0510cb857402.png">
+
+## Make request
+
+```
+GET http://127.0.0.1:3000/api/v1/whatsapp/auth
+HEADER: 'Authorization: Basic NjI4MTIzNDU6ODNlNDA2MGUtNzhlMS00ZmU1LTk5NzctYWVlY2NkNDZhMmI4'
+```
+
+### PHP
+
+```
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_PORT => "3000",
+  CURLOPT_URL => "http://127.0.0.1:3000/api/v1/whatsapp/auth",
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Basic NjI4MTIzNDU6ODNlNDA2MGUtNzhlMS00ZmU1LTk5NzctYWVlY2NkNDZhMmI4"
+  ],
+]);
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+```
+
+### Terminal
+
+```
+curl --request GET \
+  --url http://127.0.0.1:3000/api/v1/whatsapp/auth \
+  --header 'Authorization: Basic NjI4MTIzNDU6ODNlNDA2MGUtNzhlMS00ZmU1LTk5NzctYWVlY2NkNDZhMmI4'
+```
+
+## RESULT
+
+```json
+{
+	"status": true,
+	"code": 200,
+	"message": "Successfully Authenticated",
+	"data": {
+		"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4"
+	}
+}
+```
+
+this token only for 62812345, now prepare your phone with active whatsapp, open linked devices menu, and do next step
+
+# /login
+
+# /send/text
+
+# /send/location
+
+# /send/contact
+
+# /send/link
+
+# /send/document
+
+# /send/image
+
+# /send/audio
+
+# /send/video
+
+# /send/sticker
+
+# /logout
+
+
+***
+
+IF YOU SEE THIS MESSAGE, THEN THIS DOCUMENTATION IS STILL ONGOING, NOT FINISHED YET
+***
