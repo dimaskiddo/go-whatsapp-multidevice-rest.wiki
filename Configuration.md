@@ -8,6 +8,8 @@ SERVER_PORT=3000
 ```
 SERVER_ADDRESS `0.0.0.0` will listen all address, and exposed to network, you can use `127.0.0.1` to listen only for localhost, and use reverse proxy, so you can add HTTPS
 
+# HTTP_BASE_URL
+
 ```
 HTTP_BASE_URL=/api/v1/whatsapp
 ```
