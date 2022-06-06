@@ -25,9 +25,9 @@ GET http://127.0.0.1:3000/api/v1/whatsapp/auth
 HEADER: 'Authorization: Basic NjI4MTIzNDU6ODNlNDA2MGUtNzhlMS00ZmU1LTk5NzctYWVlY2NkNDZhMmI4'
 ```
 
-### PHP
+### PHP Sample
 
-```
+```php
 <?php
 
 $curl = curl_init();
@@ -44,9 +44,9 @@ $err = curl_error($curl);
 curl_close($curl);
 ```
 
-### Terminal
+### Terminal Sample
 
-```
+```bash
 curl --request GET \
   --url http://127.0.0.1:3000/api/v1/whatsapp/auth \
   --header 'Authorization: Basic NjI4MTIzNDU6ODNlNDA2MGUtNzhlMS00ZmU1LTk5NzctYWVlY2NkNDZhMmI4'
@@ -68,6 +68,76 @@ curl --request GET \
 this token only for 62812345, now prepare your phone with active whatsapp, open linked devices menu, and do next step
 
 # /login
+
+Login is tricky, because the result is HTML, i use [insomnia.rest](https://insomnia.rest) to run this script
+
+## Make request
+
+```
+GET http://127.0.0.1:3000/api/v1/whatsapp/auth
+HEADER: 'Content-Type: application/x-www-form-urlencoded; Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4'
+```
+### PHP Sample
+
+```php
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_PORT => "3000",
+  CURLOPT_URL => "http://127.0.0.1:3000/api/v1/whatsapp/login",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "POST",
+  CURLOPT_POSTFIELDS => "=",
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4",
+    "Content-Type: application/x-www-form-urlencoded"
+  ],
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+```
+
+### Terminal Sample
+
+```bash
+curl --request POST \
+  --url http://127.0.0.1:3000/api/v1/whatsapp/login \
+  --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4' \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data =
+```
+
+## RESULT
+
+```html
+    <html>
+      <head>
+        <title>WhatsApp Multi-Device Login</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+      </head>
+      <body>
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABmvDolAAAABlBMVEX" />
+        <p>
+          <b>QR Code Scan</b>
+          <br/>
+          Timeout in 60 Second(s)
+        </p>
+      </body>
+    </html>
+```
+
+Scan The result QRcode with whatsapp in your phone
 
 # /send/text
 
