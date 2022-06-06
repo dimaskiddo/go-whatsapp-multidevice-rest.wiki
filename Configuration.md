@@ -56,6 +56,14 @@ AUTH_JWT_SECRET=9e4eb4cf-be25-4a29-bba3-fefb5a30f6ab
 AUTH_JWT_EXPIRED_HOUR=24
 ```
 
+For unexpired token, if you use it for Internal API to WA API, change 24 to 0, so the token will never expired.
+
+is not recommended for public API
+
+```
+AUTH_JWT_EXPIRED_HOUR=0
+```
+
 ```
 # -----------------------------------
 # WhatsApp Configuration
