@@ -58,6 +58,13 @@ You can access any endpoint under **BASE_URL** environment variable which by def
 
 Integrated API Documentation can be accessed in **BASE_URL**/docs/index.html or by default it's in `127.0.0.1:3000/api/v1/whatsapp/docs/index.html`
 
+# NEXT
+
+* [Configuration explanation](https://github.com/dimaskiddo/go-whatsapp-multidevice-rest/wiki/Configuration)
+* [End point and API Explanation](https://github.com/dimaskiddo/go-whatsapp-multidevice-rest/wiki/Endpoint)
+
+***
+
 ## Built With
 
 * [Go](https://golang.org/) - Go Programming Languange
