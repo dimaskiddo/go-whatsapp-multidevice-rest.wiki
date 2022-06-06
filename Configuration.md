@@ -43,6 +43,7 @@ Access it from only your domain
 HTTP_CORS_ORIGIN=yourdomain.com
 ```
 
+# Authentication
 
 ```
 # -----------------------------------
@@ -53,7 +54,9 @@ AUTH_BASIC_PASSWORD=83e4060e-78e1-4fe5-9977-aeeccd46a2b8
 
 AUTH_JWT_SECRET=9e4eb4cf-be25-4a29-bba3-fefb5a30f6ab
 AUTH_JWT_EXPIRED_HOUR=24
+```
 
+```
 # -----------------------------------
 # WhatsApp Configuration
 # -----------------------------------
