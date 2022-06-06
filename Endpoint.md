@@ -74,7 +74,7 @@ Login is tricky, because the result is HTML, i use [insomnia.rest](https://insom
 ## Make request
 
 ```
-GET http://127.0.0.1:3000/api/v1/whatsapp/auth
+POST http://127.0.0.1:3000/api/v1/whatsapp/auth
 HEADER: 'Content-Type: application/x-www-form-urlencoded; Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4'
 ```
 ### PHP Sample
