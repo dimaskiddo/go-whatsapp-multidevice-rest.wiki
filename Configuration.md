@@ -75,7 +75,7 @@ Change it to latest when Go Rest API not Working
 
 ```
 WHATSAPP_VERSION_MAJOR=2
-WHATSAPP_VERSION_MINOR=2214
-WHATSAPP_VERSION_PATCH=9
+WHATSAPP_VERSION_MINOR=2216
+WHATSAPP_VERSION_PATCH=6
 ```
 <img width="413" alt="gambar" src="https://user-images.githubusercontent.com/811955/167618046-54978028-69f3-410d-b4a9-d84cd2ad07fa.png">
