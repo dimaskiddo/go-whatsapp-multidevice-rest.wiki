@@ -74,7 +74,7 @@ Login is tricky, because the result is HTML, i use [insomnia.rest](https://insom
 ## Make request
 
 ```
-POST http://127.0.0.1:3000/api/v1/whatsapp/auth
+POST http://127.0.0.1:3000/api/v1/whatsapp/login
 HEADER: 'Content-Type: application/x-www-form-urlencoded; Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4'
 ```
 ### PHP Sample
@@ -139,7 +139,30 @@ curl --request POST \
 
 Scan The result QRcode with whatsapp in your phone
 
+# /registered
+
+Check if whatsapp account exists?
+
+```bash
+curl -X 'GET' \
+  "http://127.0.0.1:3000/api/v1/whatsapp/registered?msisdn=$PHONE_NUMBER" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'accept: application/json'
+```
+
 # /send/text
+
+### Terminal Sample
+
+```bash
+curl -X 'POST' \
+  'http://127.0.0.1:3000/api/v1/whatsapp/send/text' \
+  -H 'accept: application/json' \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: multipart/form-data' \
+  -F "msisdn=$PHONE_NUMBER" \
+  -F 'message=Hello World'
+```
 
 # /send/location
 
@@ -149,15 +172,67 @@ Scan The result QRcode with whatsapp in your phone
 
 # /send/document
 
+### Terminal Sample
+
+```bash
+curl -X 'POST' \
+  'http://127.0.0.1:3000/api/v1/whatsapp/send/document' \
+  -H 'accept: application/json' \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: multipart/form-data' \
+  -F "msisdn=$PHONE_NUMBER" \
+  -F 'document=@document.pdf;type=application/pdf'
+```
+
 # /send/image
+
+### Terminal Sample
+
+```bash
+curl -X 'POST' \
+  'http://127.0.0.1:3000/api/v1/whatsapp/send/image' \
+  -H 'accept: application/json' \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: multipart/form-data' \
+  -F "msisdn=$PHONE_NUMBER" \
+  -F 'caption=<Image Caption Here>' \
+  -F 'image=@image.jpg;type=image/jpeg' \
+  -F 'viewonce=false'
+
+```
 
 # /send/audio
 
+
 # /send/video
+
+### Terminal Sample
+
+```bash
+curl -X 'POST' \
+  'http://127.0.0.1:3000/api/v1/whatsapp/send/video' \
+  -H 'accept: application/json' \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: multipart/form-data' \
+  -F "msisdn=$PHONE_NUMBER" \
+  -F 'caption=<Video Caption Here>' \
+  -F 'video=@video.mp4;type=video/mp4' \
+  -F 'viewonce=false'
+```
 
 # /send/sticker
 
+
 # /logout
+
+### Terminal Sample
+
+```bash
+curl -X 'GET' \
+  "http://127.0.0.1:3000/api/v1/whatsapp/logout \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'accept: application/json'
+```
 
 
 ***
