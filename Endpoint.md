@@ -139,6 +139,77 @@ curl --request POST \
 
 Scan The result QRcode with whatsapp in your phone
 
+# /login/pair
+
+WhatsApp now have new feature, [Login using pair code](https://faq.whatsapp.com/1324084875126592)
+
+Todo this, you need to change `.env`.   
+and change value `WHATSAPP_USER_AGENT_NAME` to `WHATSAPP_USER_AGENT_NAME="Chrome (Mac OS)"`
+
+## Make request
+
+```
+POST http://127.0.0.1:3000/api/v1/whatsapp/login/pair
+HEADER: 'Content-Type: application/x-www-form-urlencoded; Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4'
+```
+### PHP Sample
+
+```php
+<?php
+
+$curl = curl_init();
+
+curl_setopt_array($curl, [
+  CURLOPT_PORT => "3000",
+  CURLOPT_URL => "http://127.0.0.1:3000/api/v1/whatsapp/login/pair",
+  CURLOPT_RETURNTRANSFER => true,
+  CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+  CURLOPT_CUSTOMREQUEST => "POST",
+  CURLOPT_POSTFIELDS => "=",
+  CURLOPT_HTTPHEADER => [
+    "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4",
+    "Content-Type: application/x-www-form-urlencoded"
+  ],
+]);
+
+$response = curl_exec($curl);
+$err = curl_error($curl);
+curl_close($curl);
+
+if ($err) {
+  echo "cURL Error #:" . $err;
+} else {
+  echo $response;
+}
+```
+
+### Terminal Sample
+
+```bash
+curl --request POST \
+  --url http://127.0.0.1:3000/api/v1/whatsapp/login/pair \
+  --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXQiOnsiamlkIjoiNjI4MTIzNDUifSwiaWF0IjoxNjU0NDkzNDEzfQ.kOlR0g_aEpKbpD19g9y4UBLA37_bl9A7pu8cbogZ5_4' \
+  --header 'Content-Type: application/x-www-form-urlencoded' \
+  --data =
+```
+
+## RESULT
+
+```json
+    {
+	"status": true,
+	"code": 200,
+	"message": "Successfully Generated Pairing Code",
+	"data": {
+		"paircode": "ARHK-SYNP",
+		"timeout": 160
+	}
+    }
+```
+
+write the code in your WhatsApp
+
+
 # /registered
 
 Check if whatsapp account exists?
