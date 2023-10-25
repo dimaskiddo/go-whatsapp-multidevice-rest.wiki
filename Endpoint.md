@@ -143,8 +143,13 @@ Scan The result QRcode with whatsapp in your phone
 
 WhatsApp now have new feature, [Login using pair code](https://faq.whatsapp.com/1324084875126592)
 
-Todo this, you need to change `.env`.   
-and change value `WHATSAPP_USER_AGENT_NAME` to `WHATSAPP_USER_AGENT_NAME="Chrome (Mac OS)"`
+~~Todo this, you need to change `.env`.~~   
+~~and change value `WHATSAPP_USER_AGENT_NAME` to `WHATSAPP_USER_AGENT_NAME="Chrome (Mac OS)"`~~   
+
+Latest version has fix this, and no need to change `WHATSAPP_USER_AGENT_NAME`
+
+***
+
 
 ## Make request
 
