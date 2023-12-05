@@ -40,9 +40,14 @@ ln -sf .env.development .env
 make run
 ```
 
-## Running The Tests
+## Updating
 
-Currently the test is not ready yet :)
+```bash
+git pull
+make clean
+make vendor
+make run
+```
 
 ## Deployment
 
